@@ -151,8 +151,13 @@ form.pay{display:grid;gap:10px;margin-top:18px}
 form.pay input[type=email]{min-height:54px;padding:0 18px;border:1px solid var(--line);border-radius:99px;font:inherit;background:var(--bg)}
 form.pay .btn{margin-top:0}
 form.pay .btn[disabled]{cursor:wait}
-form.pay .btn.busy::after{content:"";width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+/* the busy spinner replaces the arrow; no transition here: in WebKit the arrow's transform transition can hold the
+   rotation still, and a disabled button keeps its own look (iOS greys it out otherwise) */
+form.pay .btn{-webkit-appearance:none;appearance:none}
+form.pay .btn[disabled]{opacity:1;color:#fff;background:var(--ink)}
+form.pay .btn.busy::after{content:"";display:block;box-sizing:border-box;flex:none;width:18px;height:18px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;transition:none;transform:none;will-change:transform;-webkit-animation:spin .7s linear infinite;animation:spin .7s linear infinite}
+@-webkit-keyframes spin{from{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(360deg)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){form.pay .btn.busy::after{animation-duration:2s}}
 .hp{position:absolute;left:-9999px}
 .before{margin-top:16px;font-size:14px;color:var(--mute)}
@@ -268,11 +273,11 @@ nav .btn{min-height:38px;padding:0 14px;flex-shrink:0}
 <section id="price">
 <div class="wrap split">
 <div><div class="eye">Цена</div><h2>Продажи через Threads</h2><div class="plist"><p>Готовый комплект для старта продаж в Threads за 1 вечер:</p><ul><li>упаковка продукта</li><li>позиционирование</li><li>профиль в Threads и страница продукта</li><li>приём платежей</li><li>автопостинг</li><li>аналитика</li></ul><p class="pnote">В комплект не входит подписка на нейросеть — Claude или ChatGPT, от 20 $ в месяц. Кроме неё, платные сервисы не используются.</p></div></div>
-<div class="offer">
+<div class="offer" id="pay">
 <div class="price">990 ₽<small>один раз</small></div>
 <div class="body"><p>На почту придёт инструкция, как скачать комплект. Распакуйте архив, покажите папку своей нейросети и напишите «Начнём».</p></div>
-<div class="before"><p>Открывается в Claude Code или Codex на компьютере: с телефона и в чате в браузере комплект не работает. Архив — сразу после оплаты.</p><p class="fine"><a href="terms.html" target="_blank" rel="noopener">Условия покупки</a>: что входит, что нет, как получить и открыть, возврат.</p></div>
-<form class="pay"><input type="email" name="email" required autocomplete="email" placeholder="Введите почту"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="agree"><input type="checkbox" name="agree" required> Ознакомлен с <a href="terms.html" target="_blank" rel="noopener">условиями покупки</a></label><button class="btn" type="submit">Получить комплект</button></form><p class="msg fine"></p>
+<div class="before"><p>Открывается в Claude Code или Codex на компьютере: с телефона и в чате в браузере комплект не работает. Архив — сразу после оплаты.</p></div>
+<form class="pay"><input type="email" name="email" required autocomplete="email" placeholder="Введите почту"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="agree"><input type="checkbox" name="agree" required> <span>Ознакомлен с <a href="terms.html" target="_blank" rel="noopener">условиями покупки</a></span></label><button class="btn" type="submit">Получить комплект</button></form><p class="msg fine"></p>
 </div>
 </div>
 </section>
