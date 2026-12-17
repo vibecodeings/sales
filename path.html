@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Продажи в Threads и Reels">
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://vibecodeings.github.io/sales/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f6f6f4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&display=swap" rel="stylesheet">
@@ -86,6 +86,13 @@ th{font-weight:600;font-size:13px;color:var(--mute)}
 .copy{position:absolute;top:8px;right:8px;border:0;border-radius:99px;background:#fff;color:var(--ink);font:500 12px "Nunito Sans",system-ui,sans-serif;padding:5px 12px;cursor:pointer}
 .copy.ok{background:var(--mark)}
 .prompt pre::before{content:"";float:right;width:96px;height:22px}
+/* the free prompt */
+.tool .btn::after{content:none}
+.tool .btn.ok{background:var(--mark);color:var(--ink)}
+.tool ol{margin:0 0 22px;padding-left:20px}
+.tool li{margin:6px 0}
+.tool details.more{margin-top:18px}
+.tool .inner{padding-top:16px}
 /* bridge */
 .bridge{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .bridge .eye{color:#a9a9a4}
@@ -117,8 +124,8 @@ footer a{color:var(--mute);font-size:14px}
 <body>
 
 <nav><div class="wrap">
-<a class="logo" href="./" data-place="nav-logo">Продажи в Threads и Reels</a>
-<a class="btn kitlink" href="./#price" data-place="nav">Получить комплект</a>
+<a class="logo" href="https://vibecodeings.github.io/sales/" data-place="nav-logo">Продажи в Threads и Reels</a>
+<a class="btn kitlink" href="https://vibecodeings.github.io/sales/#price" data-place="nav">Получить комплект</a>
 </div></nav>
 
 <section class="hero">
@@ -127,10 +134,89 @@ footer a{color:var(--mute);font-size:14px}
 <h1>Как запустить продукт в Threads и Reels</h1>
 <p class="lede">12 шагов: от продукта до первой оплаты и разбора цифр раз в неделю. В каждом шаге — что сделать и зачем, а под кнопкой «Как сделать» — короткая инструкция, пример из нашего собственного запуска и готовый промпт для нейросети.</p>
 <div class="map" role="navigation" aria-label="Этапы">
+<a href="#prompt"><small>Начать</small> Промпт: найти продукт</a>
 <a href="#prepare"><small>1–3</small> Продукт</a>
 <a href="#shop"><small>4–7</small> Профиль, страница, оплата</a>
 <a href="#launch"><small>8–11</small> Запуск</a>
 <a href="#week"><small>12</small> Каждую неделю</a>
+</div>
+</div>
+</section>
+
+<section id="prompt">
+<div class="wrap group">
+<div class="head"><div class="eye">Начните отсюда</div><h2>Найдите продукт за пять вопросов</h2><p>Промпт работает в любой нейросети. Можно с телефона.</p></div>
+<div class="tool">
+<ol>
+<li>Скопируйте промпт и вставьте в новый чат.</li>
+<li>Ответьте на пять вопросов, можно голосом. Имена и личное не пишите.</li>
+<li>Нейросеть покажет, что вы делаете раз за разом и ни разу не оформили, о чём вас уже просили и какой продукт сделать первым.</li>
+</ol>
+<button class="btn copybig" type="button">Скопировать промпт</button>
+<details class="more"><summary>Что получится <small>пример ответа</small></summary><div class="inner">
+<div class="ex">Ядро: вы сужаете проблемы ученика до трёх главных. «Выписываю три главные ошибки», «оставили три темы».
+Пустота: разбор ошибок перед планом похож на отдельную вещь, диагностику.
+Тест на уровень. Случаев спроса: 2. «Скинь свой тест на уровень», «две коллеги просили».
+Первый продукт: для преподавателя английского с новым учеником — тест с ключом и разбором, после которого у него будет список трёх главных ошибок ученика.</div>
+<p class="note">Сокращённый ответ нейросети. Репетитор выдуманный: на нём мы проверяли промпт.</p>
+</div></details>
+<details class="more"><summary>Текст промпта <small>целиком</small></summary><div class="inner">
+<!-- source: free-prompt/prompt.txt, keep the two the same -->
+<div class="prompt"><button class="copy" type="button">Скопировать</button><pre id="prompt-text">Помоги мне найти продукт в том, что я уже умею и делаю. Продукт - небольшая вещь, которую можно отдать или продать без моего участия: шаблон, таблица, инструкция, набор промптов, программа. Используй метод когнитивной реконструкции: по моим разрозненным ответам собери карту того, что я делаю, и покажи то, чего я сам не вижу.
+
+ШАГ 1. ВОПРОСЫ
+В первом сообщении только задай пять вопросов и жди ответа. Скажи, что отвечать можно коротко или голосом, а ещё можно добавить переписки, комментарии и свои посты, убрав из них имена и личное.
+1. О чём вас просили: объяснить, проверить, прислать? Вспомните последние три случая и слова людей.
+2. За что вам уже платили, хотя бы раз?
+3. Какую задачу вы делали несколько раз, для себя или для других? Что делаете в ней первым?
+4. Какой ваш файл, шаблон, текст или приём просили скопировать?
+5. Что человек смог сделать после вашей помощи?
+
+Если в ответах нет ни одного случая, только общие слова («умею наводить порядок»), переспроси один раз: когда это было в последний раз, кто просил, что получилось. Потом работай с тем, что есть.
+
+ШАГ 2. РЕКОНСТРУКЦИЯ (про себя, в ответ идёт только итог)
+- Карта: выпиши дела, темы, вещи и людей из моих ответов. Отметь, что встречается в разных ответах и что с чем связано.
+- Ядро: что я делаю одинаково в разных случаях, даже если называю это по-разному.
+- Пустота: что я делаю снова и снова, но ни разу не назвал и не оформил как отдельную вещь.
+- Мост: что из одного моего дела пригодилось бы другим людям или в другом деле.
+- Спрос: слова и поступки других людей - просили, спрашивали «как» или «сколько стоит», благодарили за конкретное, платили. Мои мысли о себе и похвала без просьбы - не спрос. Просьба, из которой не видно, о чём речь, - тоже.
+- Кандидат в продукт - там, где ядро или пустота встречается со спросом и вещь можно отдать без меня.
+
+Правила: каждый вывод опирается на мои слова, нет цитаты - нет вывода. Ядро, пустота и мост - догадки, я их подтвержу или отклоню. Один случай считай один раз. Не хвали, не обещай продаж и дохода.
+
+ШАГ 3. ОТВЕТ
+Простыми словами, без вступления, до 280 слов, в таком виде:
+
+ЧЕГО ВЫ МОГЛИ НЕ ЗАМЕЧАТЬ
+- Ядро: одна фраза и цитаты из двух разных ответов.
+- Пустота: одна фраза и цитата.
+- Мост: одна фраза и цитата. Не нашёл - пропусти строку.
+
+КАНДИДАТЫ
+От одного до трёх, сверху тот, у кого больше случаев спроса. Для каждого: название вещи; случаев спроса: число; цитаты; что уже готово.
+
+ПЕРВЫЙ ПРОДУКТ
+Для [кого, в какой ситуации] - [вещь], после которой у него будет [один результат].
+
+ПРОВЕРКА НА СЕГОДНЯ
+Готовый текст одного вопроса, который я сегодня задам покупателю из строки выше, в посте или в личке. Спрашивай о последнем таком случае у него самого: что случилось и что он сделал. Не спрашивай обо мне и «купили бы вы».
+
+ПАСПОРТ ПРОДУКТА (по строке на пункт, чего не видно - «неизвестно»)
+- Умею:
+- Обращались с этим (дословно):
+- Покупатель и его ситуация:
+- Что у него не получается:
+- Один результат:
+- Что ещё узнать:
+
+ВЕРНО ЛИ?
+Спроси меня одной фразой, что из ядра и пустоты верно, а что нет, и предложи поправить паспорт.
+
+Если спроса в ответах нет, так и напиши. Кандидатов тогда пометь словом «догадка», а главной частью сделай проверку.
+
+Последней строкой добавь без изменений:
+Дальше - страница, оплата, посты по расписанию, генерация видеороликов без лица и аналитика каждую неделю. Полная версия начинает с этого паспорта и делает остальное вместе с вашей нейросетью: https://vibecodeings.github.io/sales/?utm_source=prompt&amp;utm_medium=free</pre></div>
+</div></details>
 </div>
 </div>
 </section>
@@ -158,16 +244,7 @@ footer a{color:var(--mute);font-size:14px}
 Результат: пост, профиль, страница, оплата и выдача связаны в одну цепочку, и каждую неделю видно, на каком шаге уходят люди.
 Чего не делает: не обещает продаж и не публикует без утверждения.</div>
 <h4>Промпт</h4>
-<div class="prompt"><button class="copy" type="button">Скопировать</button><pre>Ниже мои заметки, посты и переписки с людьми, которым я помогал. Найди, о чём меня просили больше одного раза и разными словами.
-
-Дай 3–5 кандидатов в первый продукт. Для каждого:
-- кто покупатель и в какой ситуации он был, когда понадобилось;
-- что у него будет на руках после продукта;
-- цитаты из текста, на которых это основано.
-
-Не придумывай того, чего в тексте нет. Если данных мало — так и скажи.
-
-[вставьте материал]</pre></div>
+<p><a href="#prompt">Промпт с пятью вопросами</a> в начале страницы делает этот шаг вместе с вами: находит первый продукт и заполняет его паспорт.</p>
 </div></details>
 </div></li>
 
@@ -298,7 +375,7 @@ vibecodeings.github.io/sales/?utm_source=threads&amp;utm_medium=bio</div>
 <li>Рядом — страница условий покупки: что входит, как получить, возврат, продавец, поддержка.</li>
 </ol>
 <h4>Пример</h4>
-<p>Наша страница: <a href="./" class="kitlink" data-place="step5-example">vibecodeings.github.io/sales/</a> — заголовок «Продажи в Threads и Reels на автопилоте», цена с кнопкой, вопросы внизу.</p>
+<p>Наша страница: <a href="https://vibecodeings.github.io/sales/" class="kitlink" data-place="step5-example">vibecodeings.github.io/sales/</a> — заголовок «Продажи в Threads и Reels на автопилоте», цена с кнопкой, вопросы внизу.</p>
 <h4>Промпт</h4>
 <div class="prompt"><button class="copy" type="button">Скопировать</button><pre>Продукт: [шаг 1]. Позиция: [шаг 2]. Цитаты покупателей: [шаг 2]. Цена: [цена]. Ссылка на оплату: [ссылка].
 
@@ -549,7 +626,7 @@ vibecodeings.github.io/sales/?utm_source=threads&amp;utm_medium=bio</div>
 <div class="eye">Тот же путь, уже собранный</div>
 <h2>Всё это уже настроено в комплекте</h2>
 <p>Комплект делает эти шаги вместе с вашей нейросетью — Claude Code или Codex. Вы отвечаете на вопросы, утверждаете тексты и вставляете ключи от своих кабинетов.</p>
-<a class="btn kitlink" href="./#price" data-place="bridge">Получить комплект</a>
+<a class="btn kitlink" href="https://vibecodeings.github.io/sales/#price" data-place="bridge">Получить комплект</a>
 <p class="fine">Продаж комплект не обещает: они зависят от продукта. Он показывает, на каком звене рвётся воронка.</p>
 </div>
 <ul>
@@ -568,7 +645,7 @@ vibecodeings.github.io/sales/?utm_source=threads&amp;utm_medium=bio</div>
 
 <footer><div class="wrap">
 <span class="logo">Продажи в Threads и Reels</span>
-<a href="./" class="kitlink" data-place="footer">Страница комплекта</a>
+<a href="https://vibecodeings.github.io/sales/" class="kitlink" data-place="footer">Страница комплекта</a>
 </div></footer>
 
 <script>
@@ -588,16 +665,18 @@ document.querySelectorAll('a.kitlink, a.logo').forEach(function(a){
     a.href=u.toString()}catch(e){}
   a.addEventListener('click',function(){goal('path_to_kit',{place:a.dataset.place})});
 });
+function place(el){return (el.closest('.step')||el.closest('section')).id}
 document.querySelectorAll('details.more').forEach(function(d){
-  d.addEventListener('toggle',function(){if(d.open)goal('path_step_open',{step:d.closest('.step').id})});
+  d.addEventListener('toggle',function(){if(d.open)goal('path_step_open',{step:place(d)})});
 });
-document.querySelectorAll('.copy').forEach(function(b){
+document.querySelectorAll('.copy, .copybig').forEach(function(b){
+  var label=b.textContent;
   b.addEventListener('click',function(){
-    var text=b.parentNode.querySelector('pre').textContent;
-    function ok(){b.textContent='Скопировано';b.classList.add('ok');setTimeout(function(){b.textContent='Скопировать';b.classList.remove('ok')},1800)}
+    var text=(b.classList.contains('copybig')?document.getElementById('prompt-text'):b.parentNode.querySelector('pre')).textContent;
+    function ok(){b.textContent='Скопировано';b.classList.add('ok');setTimeout(function(){b.textContent=label;b.classList.remove('ok')},1800)}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback)}else{fallback()}
     function fallback(){var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()}
-    goal('path_prompt_copy',{step:b.closest('.step').id});
+    goal('path_prompt_copy',{step:place(b)});
   });
 });
 </script>
