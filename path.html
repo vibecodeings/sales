@@ -228,7 +228,8 @@ footer a{color:var(--mute);font-size:14px}
 </div></footer>
 
 <script>
-// Same counter as index.html. Links to the kit page carry the visitor's UTM on and mark this page as the source.
+// Same counter as index.html. Links to the kit page carry the visitor's UTM on (utm_content keeps the post) and mark
+// this page in utm_term; a visitor with no UTM gets utm_source=path.
 var COUNTER=115054752;
 function goal(name,params){try{if(COUNTER&&window.ym)ym(COUNTER,'reachGoal',name,params)}catch(e){}}
 if(COUNTER){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
@@ -239,7 +240,7 @@ document.querySelectorAll('a.kitlink, a.logo').forEach(function(a){
   try{var u=new URL(a.getAttribute('href'),location.href);
     utm.forEach(function(p){u.searchParams.set(p[0],p[1])});
     if(!u.searchParams.has('utm_source'))u.searchParams.set('utm_source','path');
-    u.searchParams.set('utm_content','path-'+(a.dataset.place||'link'));
+    u.searchParams.set('utm_term','path-'+(a.dataset.place||'link'));
     a.href=u.toString()}catch(e){}
   a.addEventListener('click',function(){goal('path_to_kit',{place:a.dataset.place})});
 });
