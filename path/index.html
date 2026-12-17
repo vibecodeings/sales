@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как запустить продукт в Threads и Reels: весь путь по шагам</title>
+<meta name="description" content="Бесплатно: 12 шагов от продукта до первой оплаты и недельного разбора цифр. В каждом шаге — инструкция, пример и готовый промпт для нейросети.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://vibecodeings.github.io/sales/path">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Как запустить продукт в Threads и Reels: весь путь по шагам">
+<meta property="og:description" content="Бесплатно: 12 шагов от продукта до первой оплаты. В каждом шаге — инструкция, пример и готовый промпт.">
+<meta property="og:url" content="https://vibecodeings.github.io/sales/path">
+<meta property="og:image" content="https://vibecodeings.github.io/sales/og.png">
+<meta property="og:site_name" content="Продажи в Threads и Reels">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f6f4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* Same ground as index.html: hairlines, spaced capitals, black pill buttons. One column of steps; each step opens
+   a drop-down with how-to, an example from this account's own launch and a prompt to copy. */
+:root{--bg:#f6f6f4;--card:#fff;--ink:#141414;--mute:#6f6f6b;--line:#e2e2de;--soft:#ececea;--pale:#c9c9c4;--mark:#b8e0b0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,18px)}
+section{padding-block:clamp(48px,6vw,88px)}
+section+section{border-top:1px solid var(--line)}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,52px);font-weight:600;letter-spacing:-.03em;max-width:18ch}
+h2{font-size:clamp(28px,3vw,40px);max-width:18ch}
+h3{font-size:20px;letter-spacing:-.015em;line-height:1.25}
+p{margin:0 0 12px;max-width:62ch}
+.eye{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.lede{font-size:19px;line-height:1.5;color:var(--mute);max-width:58ch;margin:18px 0 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:500 15px "Nunito Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s,box-shadow .2s}
+.btn::after{content:"→";transition:transform .2s}
+.btn:hover{box-shadow:0 10px 24px -12px rgba(0,0,0,.45);transform:translateY(-1px)}
+.btn:hover::after{transform:translateX(3px)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,.copy:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
+.logo{font-weight:600;letter-spacing:-.03em;font-size:19px;text-decoration:none;color:var(--ink);margin-right:auto}
+nav .btn{min-height:40px;padding:0 18px;font-size:14px}
+.map{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.map a{display:flex;gap:8px;align-items:baseline;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}
+.map a small{color:var(--mute);font-size:12px}
+.map a:hover{border-color:var(--pale)}
+.group{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(28px,5vw,80px);align-items:start}
+.group .head{position:sticky;top:100px}
+.group .head p{color:var(--mute);margin-top:16px;font-size:17px;max-width:34ch}
+.steps{list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
+.step:first-child{padding-top:4px}
+.step:last-child{border-bottom:0}
+.num{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:600;font-size:15px}
+.step>div>p{color:var(--mute);font-size:16px;margin:10px 0 0}
+.done{display:flex;gap:10px;align-items:baseline;margin-top:14px;font-size:14px;color:var(--ink)}
+.done::before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;background:var(--mark);display:grid;place-items:center;font-size:11px;font-weight:700}
+/* the drop-down of a step */
+details.more{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+details.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px;font-size:14px;font-weight:500}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";margin-left:auto;font-size:20px;line-height:1;color:var(--mute);transition:transform .2s}
+details.more[open] summary::after{transform:rotate(45deg)}
+details.more summary small{color:var(--mute);font-weight:400;font-size:13px}
+.inner{padding:4px 16px 18px;border-top:1px solid var(--line)}
+.inner h4{margin:18px 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.inner ol,.inner ul{margin:0;padding-left:20px;font-size:15px}
+.inner li{margin:4px 0}
+.inner p{font-size:15px;margin:0 0 8px}
+.inner code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.ex{background:var(--bg);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.ex+.ex{margin-top:8px}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+.wide{display:block;overflow-x:auto;white-space:nowrap}
+details.more summary{white-space:nowrap}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px 7px 0;text-align:left;vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+.prompt{position:relative;margin:0}
+.prompt pre{margin:0;background:var(--ink);color:#ecece8;border-radius:10px;padding:14px 14px 14px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;top:8px;right:8px;border:0;border-radius:99px;background:#fff;color:var(--ink);font:500 12px "Nunito Sans",system-ui,sans-serif;padding:5px 12px;cursor:pointer}
+.copy.ok{background:var(--mark)}
+.prompt pre::before{content:"";float:right;width:96px;height:22px}
+/* bridge */
+.bridge{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.bridge .eye{color:#a9a9a4}
+.bridge h2{max-width:14ch}
+.bridge h2+p{margin-top:18px}
+.bridge p{color:#cfcfca;font-size:17px}
+.bridge ul{list-style:none;margin:0;padding:0}
+.bridge li{padding:12px 0;border-bottom:1px solid #2e2e2c;color:#cfcfca;font-size:15px}
+.bridge li b{color:#fff;font-weight:500}
+.bridge .btn{background:#fff;color:var(--ink);margin-top:22px}
+.fine{font-size:13px;color:var(--mute)}
+.bridge .fine{color:#8f8f8a;margin-top:14px}
+footer{padding-block:34px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+footer a{color:var(--mute);font-size:14px}
+@media (max-width:860px){
+  .group,.bridge{grid-template-columns:minmax(0,1fr)}
+  .group .head{position:static}
+  nav .btn{display:none}
+}
+@media (max-width:480px){
+  .step{grid-template-columns:30px minmax(0,1fr);gap:12px}
+  .num{width:28px;height:28px;font-size:13px}
+  .inner{padding-inline:12px}
+  details.more summary small{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+<a class="logo" href="./" data-place="nav-logo">Продажи в Threads и Reels</a>
+<a class="btn kitlink" href="./#price" data-place="nav">Получить комплект</a>
+</div></nav>
+
+<section class="hero">
+<div class="wrap">
+<div class="eye">Бесплатно · весь путь</div>
+<h1>Как запустить продукт в Threads и Reels</h1>
+<p class="lede">12 шагов: от продукта до первой оплаты и разбора цифр раз в неделю. В каждом шаге — что сделать и зачем, а под кнопкой «Как сделать» — короткая инструкция, пример из нашего собственного запуска и готовый промпт для нейросети.</p>
+<div class="map" role="navigation" aria-label="Этапы">
+<a href="#prepare"><small>1–3</small> Продукт</a>
+<a href="#shop"><small>4–7</small> Профиль, страница, оплата</a>
+<a href="#launch"><small>8–11</small> Запуск</a>
+<a href="#week"><small>12</small> Каждую неделю</a>
+</div>
+</div>
+</section>
+
+<section id="prepare">
+<div class="wrap group">
+<div class="head"><div class="eye">Шаги 1–3</div><h2>Что продаём и кому</h2><p>До профиля и постов. Без этого всё остальное пишется наугад.</p></div>
+<ol class="steps">
+
+<li class="step" id="step-1"><span class="num">1</span><div>
+<h3>Продукт</h3>
+<p>Начинайте не с идеи, а с того, о чём вас уже спрашивают: заметки, посты, переписки. Один покупатель в одной ситуации, один результат, одна цена.</p>
+<div class="done">Продукт описывается одной фразой: кто, в какой ситуации и что получает.</div>
+<details class="more"><summary>Как сделать <small>инструкция · пример · промпт</small></summary><div class="inner">
+<h4>Инструкция</h4>
+<ol>
+<li>Соберите в один документ заметки, старые посты и переписки с теми, кому помогали. Имена уберите.</li>
+<li>Выпишите вопросы, которые задают снова и снова. Вопрос от трёх разных людей — кандидат в продукт.</li>
+<li>Ответьте письменно: кто просил и в какой ситуации; что у него на руках после продукта; чего продукт не делает; сколько стоит.</li>
+<li>Сверьте обещания: у каждого должна быть вещь внутри продукта, которая его выполняет. Вещи нет — сузьте обещание.</li>
+<li>Цена одна, без «старой цены», которой не было.</li>
+</ol>
+<h4>Пример: наш продукт</h4>
+<div class="ex">Покупатель: эксперт без продукта, с идеей или с продуктом без продаж. Знание и аккаунт Threads есть, пути от постов к оплате нет.
+Результат: пост, профиль, страница, оплата и выдача связаны в одну цепочку, и каждую неделю видно, на каком шаге уходят люди.
+Чего не делает: не обещает продаж и не публикует без утверждения.</div>
+<h4>Промпт</h4>
+<div class="prompt"><button class="copy" type="button">Скопировать</button><pre>Ниже мои заметки, посты и переписки с людьми, которым я помогал. Найди, о чём меня просили больше одного раза и разными словами.
+
+Дай 3–5 кандидатов в первый продукт. Для каждого:
+- кто покупатель и в какой ситуации он был, когда понадобилось;
+- что у него будет на руках после продукта;
+- цитаты из текста, на которых это основано.
+
+Не придумывай того, чего в тексте нет. Если данных мало — так и скажи.
+
+[вставьте материал]</pre></div>
+</div></details>
+</div></li>
+
+<li class="step" id="step-2"><span class="num">2</span><div>
+<h3>Позиция и слова покупателя</h3>
+<p>Позиция — чем продукт лучше того, что человек делает вместо него сейчас. Слова — точные фразы покупателей: из них потом пишутся профиль, страница и посты.</p>
+<div class="done">Позиция — одна фраза с контрастом, в словаре от 10 цитат.</div>
+<details class="more"><summary>Как сделать <small>инструкция · пример · промпт</small></summary><div class="inner">
+<h4>Инструкция</h4>
+<ol>
+<li>Выпишите, что покупатель делает вместо покупки: курсы, бесплатные советы, «соберу сам», ничего.</li>
+<li>Найдите то, чего не даёт ни один из этих вариантов. Это свободное место — ваша позиция.</li>
+<li>Соберите от 10 дословных цитат: ваши переписки, комментарии под своими и чужими постами на ту же тему, вопросы на форумах.</li>
+<li>Одно и то же, сказанное разными людьми, — ядро. Эти слова идут в первую строку постов и в био.</li>
+</ol>
+<h4>Пример: наша позиция</h4>
+<table>
+<tr><th>кто занимает место</th><th>их слово</th></tr>
+<tr><td>курсы «продажи в Threads»</td><td>«научу продавать»</td></tr>
+<tr><td>бесплатные советы в ленте</td><td>«лайфхак»</td></tr>
+<tr><td>«соберу сам» из отдельных сервисов</td><td>«бесплатно»</td></tr>
+<tr><td>свободно: продвигает сам, а не учит</td><td>«продвигать»</td></tr>
+</table>
+<div class="ex" style="margin-top:10px">Слова наших покупателей: «нуждаюсь в отзывах», «как продвигать», «как попробовать». Слов «воронка» и «конверсия» у них нет ни разу — это слова специалиста, в начало поста их не ставим.</div>
+<h4>Промпт</h4>
+<div class="prompt"><button class="copy" type="button">Скопировать</button><pre>Мой продукт: [одна фраза из шага 1].
+Цитаты покупателей: [10+ цитат с источником].
+
+1. Выпиши, что мой покупатель делает вместо покупки, и какое слово владеет каждым вариантом.
+2. Найди место, которое никто не занял.
+3. Заполни шаблон:
+Для [кого, в какой ситуации]
+[продукт] — это [категория], который [одна идея], потому что [доказательство].
+В отличие от [как делают сейчас], [чем отличается].
+Слово: [одно слово].
+Не говорим: [чего продукт не обещает].
+4. Из цитат выдели 3–5 повторяющихся тем словами покупателя.
+
+Без обещаний дохода. Доказательство — только из того, что я дал.</pre></div>
+</div></details>
+</div></li>
+
+<li class="step" id="step-3"><span class="num">3</span><div>
+<h3>Разбор аккаунта, если он уже есть</h3>
+<p>Медиана просмотров — это ваш «обычный» пост. Всё дальше сравнивается с ней, а не с чужими цифрами. Заодно видно лучшие и худшие посты, дни и часы.</p>
+<div class="done">Медиана известна. Новый аккаунт этот шаг пропускает.</div>
+<details class="more"><summary>Как сделать <small>инструкция · пример · промпт</small></summary><div class="inner">
+<h4>Инструкция</h4>
+<ol>
+<li>В Threads откройте профиль → статистику и выпишите в таблицу 20–30 последних постов: дата, время, просмотры, ответы, первая фраза.</li>
+<li>Расставьте по просмотрам. Пост посередине списка — медиана.</li>
+<li>Отметьте посты в пять и больше раз выше медианы — это залетевшие. Ищите, что у них общего: тема, первая фраза, длина, время.</li>
+<li>Аккаунт не нужно удалять ради нового старта: подписчики — уже аудитория.</li>
+</ol>
+<h4>Пример</h4>
+<div class="ex">300 просмотров у нового аккаунта — хороший день, у старого — провал. Поэтому сравниваем только со своей медианой.
+В разборе 131 поста одного аккаунта залетели 16. Длина и простые слова их почти не отличали, отличало, о ком пост: читатель примерял его на знакомых и пересылал.</div>
+<h4>Промпт</h4>
+<div class="prompt"><button class="copy" type="button">Скопировать</button><pre>Вот таблица моих постов из Threads: дата, время, просмотры, ответы, первая фраза.
+
+1. Посчитай медиану просмотров.
+2. Отметь посты в 5 и больше раз выше медианы.
+3. Сравни их с остальными: тема, первая фраза, длина, день и время, есть ли ссылка, есть ли вопрос в конце.
+4. Выводы делай только там, где в группе от 5 постов. Остальное пометь как наблюдение.
+5. Выпиши, о чём меня спрашивают в ответах.
+
+[вставьте таблицу]</pre></div>
+</div></details>
+</div></li>
+
+</ol>
+</div>
+</section>
+
+<section id="shop">
+<div class="wrap group">
+<div class="head"><div class="eye">Шаги 4–7</div><h2>Куда ведёт пост</h2><p>Профиль, страница и оплата должны работать до первого поста: трафик на сломанную цепочку — потерянная неделя.</p></div>
+<ol class="steps">
+
+<li class="step" id="step-4"><span class="num">4</span><div>
+<h3>Профиль</h3>
+<p>Имя, био и закреп отвечают на один вопрос: что здесь получит читатель. Ссылка в профиле ведёт на страницу продукта и несёт метку — иначе не видно, откуда пришли люди.</p>
+<div class="done">Незнакомый человек за пять секунд понимает, о чём аккаунт.</div>
+<details class="more"><summary>Как сделать <small>инструкция · пример · промпт</small></summary><div class="inner">
+<h4>Инструкция</h4>
+<ol>
+<li><b>Имя:</b> личный аккаунт — «Имя · тема или результат»; без лица — название, которое само говорит, что здесь происходит.</li>
+<li><b>Био</b> в три строки: кому и какой результат; чем отличается; что по ссылке.</li>
+<li><b>Ссылка</b> одна, с меткой: <code>адрес-страницы/?utm_source=threads&amp;utm_medium=bio</code>.</li>
+<li>На второй платформе источник другой: для Instagram — <code>utm_source=instagram</code>.</li>
+<li><b>Закреп</b> — обычный пост до 500 знаков: ситуация словами покупателя, что делает продукт, о чём здесь пишете, одно действие.</li>
+<li><b>Проверка за пять секунд:</b> покажите профиль человеку без контекста и спросите, для кого он, что обещано и что по ссылке. Не совпало — переписать, а не объяснять.</li>
+</ol>
+<h4>Пример: наш профиль</h4>
+<div class="ex">Имя: Продажи в Threads и Reels
+Био: Все о продвижении и нейронках.
+Запустить продажи в Threads за 1 вечер:
+vibecodeings.github.io/sales/?utm_source=threads&amp;utm_medium=bio</div>
+<div class="ex">Закреп: Эксперимент по продажам в тредс: новый аккаунт, ноль подписчиков, один продукт. Посты выходят по расписанию, аналитика собирается сама.
+Первый ответ под ним — ссылка с меткой <code>utm_medium=pin</code>.</div>
+<h4>Промпт</h4>
+<div class="prompt"><button class="copy" type="button">Скопировать</button><pre>Продукт: [фраза из шага 1]. Позиция: [из шага 2]. Слова покупателей: [3–5 тем].
+
+Напиши для профиля Threads:
+1. Три варианта имени.
+2. Три варианта био по шаблону из трёх строк:
+[кому, в какой ситуации — какой результат]
+[чем отличается или почему доверять]
+[что по ссылке — конкретно] ↓
+3. Закреп до 500 знаков: узнаваемая ситуация словами покупателя → почему обычный путь не работает → что делает продукт → о чём здесь пишу → одно действие.
+
+Первая строка — словами покупателя, без терминов. Без обещаний дохода и без выдуманных цифр.</pre></div>
+</div></details>
+</div></li>
+
+<li class="step" id="step-5"><span class="num">5</span><div>
+<h3>Страница</h3>
+<p>За пять секунд понятны покупатель, результат и цена. Кнопка одна. Обещание на странице совпадает с тем, что внутри продукта.</p>
+<div class="done">Страница открывается с телефона без входа.</div>
+<details class="more"><summary>Как сделать <small>инструкция · пример · промпт</small></summary><div class="inner">
+<h4>Инструкция</h4>
+<ol>
+<li>Нужно запуститься сегодня — ссылка из профиля может вести прямо на карточку товара в платёжном сервисе. Своя страница нужна, чтобы видеть, где люди передумали.</li>
+<li>Восемь коротких блоков: ситуация, результат, как это работает, что внутри, кому подходит, кому не подходит, почему доверять, цена и кнопка.</li>
+<li>Заголовок: «[результат] для [ситуации] без [лишней сложности]».</li>
+<li>Отзывов нет — не выдумывайте, сузьте обещание.</li>
+<li>Страница — один файл <code>index.html</code>. Бесплатно выложить можно на GitHub Pages, есть свой сайт — туда.</li>
+<li>Рядом — страница условий покупки: что входит, как получить, возврат, продавец, поддержка.</li>
+</ol>
+<h4>Пример</h4>
+<p>Наша страница: <a href="./" class="kitlink" data-place="step5-example">vibecodeings.github.io/sales/</a> — заголовок «Продажи в Threads и Reels на автопилоте», цена с кнопкой, вопросы внизу.</p>
+<h4>Промпт</h4>
+<div class="prompt"><button class="copy" type="button">Скопировать</button><pre>Продукт: [шаг 1]. Позиция: [шаг 2]. Цитаты покупателей: [шаг 2]. Цена: [цена]. Ссылка на оплату: [ссылка].
+
+1. Напиши текст страницы продукта в 8 блоках: ситуация (2–3 предложения словами покупателя), результат, как это работает, что внутри (3–5 пунктов через пользу), кому подходит, кому не подходит, почему доверять (только подтверждённое), цена и одна кнопка.
+2. Заголовок по формуле «[результат] для [ситуации] без [лишней сложности]».
+3. Собери страницу в один файл index.html: читается с телефона, без внешних библиотек, одна кнопка оплаты.
+
+Без обещаний дохода, без выдуманных отзывов и сроков, которые нельзя проверить.</pre></div>
+</div></details>
+</div></li>
+
+<li class="step" id="step-6"><span class="num">6</span><div>
+<h3>Оплата и выдача</h3>
+<p>Человек платит и получает продукт без вашего участия. Название, цена и состав одинаковы на странице, в карточке оплаты и в том, что приходит после.</p>
+<div class="done">Тестовая покупка прошла от кнопки до файла.</div>
+<details class="more"><summary>Как сделать <small>инструкция · пример · промпт</small></summary><div class="inner">
+<h4>Инструкция</h4>
+<ol>
+<li>Платёжный сервис для цифровых товаров (мы используем lava.top): регистрация продавца и верификация — без неё деньги не вывести.</li>
+<li>Карточка товара: название как на странице, короткое описание, цена, обложка и файл, который выдаётся после оплаты.</li>
+<li>Выдача: подтверждение, файл или ссылка, понятный первый шаг, контакт для вопросов. Ссылку с правом редактирования не давать.</li>
+<li>Тестовая покупка — с другого устройства и с другой почты: почту, на которую заведён кабинет продавца, lava.top не принимает.</li>
+<li>Пока тестовая покупка не прошла, посты не выходят.</li>
+</ol>
+<h4>Пример: проверка тестовой покупки</h4>
+<div class="ex">☐ ссылка открывается с телефона, сумма совпадает
+☐ оплата проходит, файл приходит сам
+☐ файл открывается, первый шаг ясен
+☐ название, цена и состав одинаковы на странице, в карточке и в выдаче</div>
+<h4>Промпт</h4>
+<div class="prompt"><button class="copy" type="button">Скопировать</button><pre>Продукт: [шаг 1]. Цена: [цена]. Как выдаётся: [файл / ссылка / доступ]. Поддержка: [контакт]. Продавец: [кто].
+
+Напиши страницу «Условия покупки»: что входит и что не входит, что понадобится покупателю, как получить и открыть продукт, возврат, поддержка, продавец, как обрабатываются данные. Простыми словами, без юридического тумана.
+Отдельно перечисли, что мне нужно проверить по закону моей страны самому.</pre></div>
+</div></details>
+</div></li>
+
+<li class="step" id="step-7"><span class="num">7</span><div>
+<h3>Аналитика</h3>
+<p>Метки на ссылках, счётчик и цели на странице, таблица воронки: просмотры → страница → цена → «купить» → оплата. Так видно, на каком звене теряются люди.</p>
+<div class="done">Цели срабатывают, первая строка таблицы — нули до запуска.</div>
+<details class="more"><summary>Как сделать <small>инструкция · пример · промпт</small></summary><div class="inner">
+<h4>Инструкция</h4>
+<ol>
+<li>Каждая ссылка на страницу получает метку: <code>bio</code> — профиль, <code>pin</code> — закреп, <code>post</code> — пост или ответ под ним.</li>
+<li>У каждой платформы свой источник: <code>threads</code>, <code>instagram</code> или другой. В таблице они идут отдельными строками.</li>
+<li>На metrika.yandex.ru создайте счётчик на адрес страницы.</li>
+<li>Цели — события на странице: дошёл до цены, раскрыл вопрос, нажал «купить», ушёл на оплату.</li>
+<li>Проверьте каждую цель: сделайте действие на странице и через несколько минут найдите его в отчёте.</li>
+<li>Заведите таблицу воронки — одна строка в неделю.</li>
+</ol>
+<h4>Пример</h4>
+<div class="ex">Ссылка в посте: vibecodeings.github.io/sales/?utm_source=threads&amp;utm_medium=post&amp;utm_content=d6-1</div>
+<table class="wide" style="margin-top:10px">
+<tr><th>неделя</th><th>посты</th><th>медиана</th><th>клики</th><th>посетители</th><th>до цены</th><th>«купить»</th><th>оплаты</th></tr>
+<tr><td>0</td><td>0</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</table>
+<p class="note">Главные цифры — клики, «купить», оплаты. Пост ни о чём может собрать сто тысяч просмотров и ноль кликов.</p>
+<h4>Промпт</h4>
+<div class="prompt"><button class="copy" type="button">Скопировать</button><pre>Вот моя страница index.html и номер счётчика Яндекс Метрики: [номер].
+
+1. Добавь код счётчика.
+2. Добавь отправку целей через ym([номер], 'reachGoal', ...):
+   price_seen — блок с ценой появился на экране;
+   faq_open — раскрыт вопрос;
+   buy_click — нажата кнопка оплаты.
+3. Метки utm_* из адреса страницы передавай в ссылку на оплату.
+4. Напиши, какие цели с какими идентификаторами создать в Метрике (тип «JavaScript-событие»).
+
+[вставьте код страницы]</pre></div>
+</div></details>
+</div></li>
+
+</ol>
+</div>
+</section>
+
+<section id="launch">
+<div class="wrap group">
+<div class="head"><div class="eye">Шаги 8–11</div><h2>Запуск</h2><p>Сначала условия проверки, потом посты и ролики.</p></div>
+<ol class="steps">
+
+<li class="step" id="step-8"><span class="num">8</span><div>
+<h3>Условия проверки</h3>
+<p>До первого поста запишите, что проверяете, срок и что будет провалом. Например: меньше трёх оплат от незнакомых людей за четыре недели. Иначе любой итог легко объяснить задним числом.</p>
+<div class="done">Условия записаны и датированы.</div>
+<details class="more"><summary>Как сделать <small>инструкция · пример</small></summary><div class="inner">
+<h4>Инструкция</h4>
+<ol>
+<li>Одна фраза: «продукт X за Y продаётся через Threads с этого аккаунта».</li>
+<li>Срок — от первого поста.</li>
+<li>Число провала. Покупки знакомых не в счёт: они про отношения, а не про продукт.</li>
+<li>Сколько часов в неделю готовы тратить.</li>
+<li>Пороги по звеньям — с ними сравнивается каждая неделя (шаг 11).</li>
+</ol>
+<h4>Пример: наши условия</h4>
+<div class="ex">Что проверяем: комплект за 990 ₽ продаётся через Threads с нового аккаунта без лица.
+Срок: 4 недели с первого поста.
+Провал: меньше 3 оплат от незнакомых людей к концу срока.
+Время: не больше 2 часов в неделю после настройки.
+Темп: 3 поста в день, рост до 5 — по одному.</div>
+<table style="margin-top:10px">
+<tr><th>звено</th><th>порог к концу 2-й недели</th></tr>
+<tr><td>охват</td><td>медиана 300 просмотров, один пост от 3 000</td></tr>
+<tr><td>пост → страница</td><td>0,5 % просмотров</td></tr>
+<tr><td>страница → «купить»</td><td>5 % посетителей</td></tr>
+<tr><td>«купить» → оплата</td><td>20 % нажавших</td></tr>
+</table>
+<p class="note">Пороги — догадки для старта, не нормы рынка: они показывают, где искать.</p>
+</div></details>
+</div></li>
+
+<li class="step" id="step-9"><span class="num">9</span><div>
+<h3>Посты</h3>
+<p>Тексты в вашей манере, без шаблонных фраз нейросети. Пять углов: узнаваемая ситуация, ошибочное объяснение, механизм, демонстрация, прямое предложение с ценой. На старте — 3 поста в день, 70–80 % из них по теме продукта.</p>
+<div class="done">Посты на неделю прочитаны и утверждены.</div>
+<details class="more"><summary>Как сделать <small>инструкция · пример · промпт</small></summary><div class="inner">
+<h4>Инструкция</h4>
+<ol>
+<li>Дайте нейросети 3–5 своих текстов и 3–5 чужих постов, которые хотели бы написать сами, — по ним она описывает вашу манеру.</li>
+<li>Первая строка решает, прочтут ли пост: конкретная ситуация, возможность вместо утверждения, вопрос к узнаваемой группе. Без терминов.</li>
+<li>Не пишем: «стоит отметить», «важно понимать», «не X, а Y», мораль в конце, выдуманные цифры и отзывы.</li>
+<li>Свой первый ответ под постом — сразу: продолжение мысли или ссылка с меткой <code>post</code>. Ссылку не в каждый пост.</li>
+<li>Раз в неделю прочитайте пачку и утвердите только то, что звучит как вы.</li>
+</ol>
+<h4>Пример: наш пост</h4>
+<div class="ex">Запуск продукта, шаг 2: первый продукт у вас уже просили
+
+Заметки, старые посты, переписки с теми, кому вы помогали. В них видно, о чём спрашивали не раз и разными словами. Такой вопрос — готовый спрос, осталось упаковать ответ.
+
+Вопрос, который пришёл от трёх разных людей, — кандидат в первый продукт</div>
+<h4>Промпт</h4>
+<div class="prompt"><button class="copy" type="button">Скопировать</button><pre>Мои тексты: [3–5 текстов]. Посты, которые я хотел бы написать сам: [3–5 чужих постов].
+Продукт: [шаг 1]. Слова покупателей: [шаг 2].
+
+1. Опиши мою манеру: длина фраз, слова, чего я не делаю. Покажи мне — я подтвержу или поправлю.
+2. Напиши 21 пост на неделю для Threads (3 в день), до 500 знаков каждый. 70–80 % — по теме продукта.
+Углы по кругу: узнаваемая ситуация, ошибочное объяснение, механизм, демонстрация, прямое предложение с ценой.
+3. Первая строка — ситуация или возможность словами покупателя.
+4. Под каждым постом — первый ответ: продолжение мысли или место для ссылки.
+
+Запрещено: «стоит отметить», «важно понимать», «в современном мире», «не X, а Y», мораль в конце, выдуманные цифры, отзывы и кейсы, обещания дохода.</pre></div>
+</div></details>
+</div></li>
+
+<li class="step" id="step-10"><span class="num">10</span><div>
+<h3>Reels без лица</h3>
+<p>Одна мысль на ролик. В первые 3–4 секунды зритель слышит обещание или точное утверждение. Дальше — шаги с номером на экране и один призыв в конце.</p>
+<div class="done">Хук помещается в 3–4 секунды, план виден на экране, в конце один призыв.</div>
+<details class="more"><summary>Как сделать <small>инструкция · пример · промпт</small></summary><div class="inner">
+<h4>Инструкция</h4>
+<ol>
+<li>Выберите одну мысль и одну реакцию: кодовое слово, сохранение или переход по ссылке.</li>
+<li>Хук — обещание, число или вывод. Без приветствия и «в этом видео».</li>
+<li>Сценарий на 45–60 секунд: хук → шаги → призыв. У шагов есть номер, чтобы было видно, сколько осталось.</li>
+<li>На каждую фразу — буквальный образ; субтитры по одному-двум словам. Ролик понятен без звука.</li>
+<li>Кодовое слово работает, если вы отвечаете руками или через сервис автоответа.</li>
+</ol>
+<h4>Пример: наш первый ролик</h4>
+<div class="ex">Хук: «Как настроить продвижение продукта за один вечер — пять шагов».
+План: продукт → позиция → страница → оплата → аналитика.
+Призыв: написать «гайд» в комментариях.</div>
+<h4>Промпт</h4>
+<div class="prompt"><button class="copy" type="button">Скопировать</button><pre>Идея ролика: [одна мысль]. Кому: [зритель]. Призыв: [одна реакция].
+
+Дай три варианта первой фразы: обещание с числом, начало с пика, неожиданный вывод. Каждая укладывается в 3–4 секунды.
+После моего выбора собери сценарий на 45–60 секунд: хук, нумерованные шаги, один призыв. Для каждого такта укажи: речь, заголовок до шести слов, буквальную картинку.
+
+Без выдуманных цифр, дохода и отзывов.</pre></div>
+</div></details>
+</div></li>
+
+<li class="step" id="step-11"><span class="num">11</span><div>
+<h3>Автопостинг</h3>
+<p>Утверждённые посты выходят по расписанию через официальный Threads API, не чаще раза в 30 минут. Можно и без него: ставить отложенные посты в самом Threads.</p>
+<div class="done">Первый утверждённый пост вышел сам.</div>
+<details class="more"><summary>Как сделать <small>инструкция · пример · промпт</small></summary><div class="inner">
+<h4>Инструкция</h4>
+<table>
+<tr><th>вариант</th><th>что нужно</th><th>минус</th></tr>
+<tr><td>отложенные посты в Threads</td><td>ничего</td><td>каждый пост и первый ответ ставите сами</td></tr>
+<tr><td>автопостер на компьютере</td><td>токен Threads, VPN</td><td>VPN отвалился или компьютер уснул — пост ждёт</td></tr>
+<tr><td>автопостер на сервере за границей</td><td>токен Threads, дешёвый VPS</td><td>аренда сервера</td></tr>
+</table>
+<ul style="margin-top:10px">
+<li>Без массовых подписок и комментариев пачкой под чужими постами: это спам, и он стоит аккаунта.</li>
+<li>Одно расписание на одни посты: два опубликуют пост дважды.</li>
+</ul>
+<h4>Пример: наше расписание</h4>
+<div class="ex">10:00, 15:00, 20:00 — три поста в день. Пока пост набирает больше трёх медиан за первые два часа, следующий ждёт.</div>
+<h4>Промпт</h4>
+<div class="prompt"><button class="copy" type="button">Скопировать</button><pre>Вот утверждённые посты на неделю. Разложи их по расписанию: 3 в день в [10:00, 15:00, 20:00], начиная с [дата].
+Посты со ссылкой не ставь подряд. Прямое предложение с ценой — не чаще одного в день.
+Выдай таблицу: дата, время, текст поста, первый ответ под ним — чтобы я поставил их отложенными в Threads.
+
+[вставьте посты]</pre></div>
+</div></details>
+</div></li>
+
+</ol>
+</div>
+</section>
+
+<section id="week">
+<div class="wrap group">
+<div class="head"><div class="eye">Шаг 12</div><h2>Каждую неделю</h2><p>Полчаса в один и тот же день.</p></div>
+<ol class="steps">
+
+<li class="step" id="step-12"><span class="num">12</span><div>
+<h3>Цифры → одно изменение → проверка</h3>
+<p>Смотрите, на каком звене воронки теряется больше всего людей, и меняете одно: заход постов, био, заголовок страницы или цену. Через неделю сравниваете. Поменяете два звена сразу — не узнаете, что сработало.</p>
+<div class="done">В журнале у каждой недели есть цифры и одно изменение.</div>
+<details class="more"><summary>Как сделать <small>инструкция · пример · промпт</small></summary><div class="inner">
+<h4>Инструкция</h4>
+<ol>
+<li>Впишите строку недели в таблицу воронки: статистика Threads, Метрика, оплаты.</li>
+<li>Идите слева направо и найдите первое звено ниже порога из шага 8.</li>
+<li>Выберите одно изменение этого звена, запишите его с датой и причиной.</li>
+<li>Следующее изменение — не раньше чем через неделю.</li>
+<li>Утвердите посты на следующую неделю.</li>
+</ol>
+<h4>Пример: что менять</h4>
+<table>
+<tr><th>звено ниже порога</th><th>что менять</th></tr>
+<tr><td>охват</td><td>тему, слова, первые строки</td></tr>
+<tr><td>пост → страница</td><td>ссылку, био, закреп</td></tr>
+<tr><td>страница → «купить»</td><td>текст страницы, предложение</td></tr>
+<tr><td>«купить» → оплата</td><td>цену, оплату, технику</td></tr>
+</table>
+<h4>Промпт</h4>
+<div class="prompt"><button class="copy" type="button">Скопировать</button><pre>Цифры недели: постов [ ], медиана просмотров [ ], клики по ссылкам [ ], посетители страницы [ ], дошли до цены [ ], нажали «купить» [ ], оплаты [ ].
+Прошлые недели: [таблица].
+Пороги: медиана 300; посетители — 0,5 % просмотров; «купить» — 5 % посетителей; оплата — 20 % нажавших.
+Что менял на прошлой неделе: [изменение].
+
+Найди первое звено слева направо, которое ниже порога. Предложи одно изменение этого звена с доводом из цифр. Если данных мало для вывода — скажи, сколько ещё нужно.</pre></div>
+</div></details>
+</div></li>
+
+</ol>
+</div>
+</section>
+
+<section id="kit">
+<div class="wrap">
+<div class="bridge">
+<div>
+<div class="eye">Тот же путь, уже собранный</div>
+<h2>Всё это уже настроено в комплекте</h2>
+<p>Комплект делает эти шаги вместе с вашей нейросетью — Claude Code или Codex. Вы отвечаете на вопросы, утверждаете тексты и вставляете ключи от своих кабинетов.</p>
+<a class="btn kitlink" href="./#price" data-place="bridge">Получить комплект</a>
+<p class="fine">Продаж комплект не обещает: они зависят от продукта. Он показывает, на каком звене рвётся воронка.</p>
+</div>
+<ul>
+<li><b>Шаги 1–3:</b> нейросеть разбирает ваш материал и аккаунт, заполняет паспорт продукта и словарь.</li>
+<li><b>Шаги 4–5:</b> варианты профиля, страница из ваших текстов, бесплатная выкладка на GitHub Pages.</li>
+<li><b>Шаг 6:</b> оплата прямо на странице, продукт выдаётся автоматически.</li>
+<li><b>Шаг 7:</b> счётчик и цели, таблица воронки заполняется сама.</li>
+<li><b>Шаги 8–9:</b> условия эксперимента и правила текста по вашим постам.</li>
+<li><b>Шаг 10:</b> нейросеть собирает сцены, синтезирует голос и записывает готовый mp4.</li>
+<li><b>Шаг 11:</b> автопостер и календарь постов.</li>
+<li><b>Шаг 12:</b> разбор недели по выгрузке статистики и журнал изменений.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer><div class="wrap">
+<span class="logo">Продажи в Threads и Reels</span>
+<a href="./" class="kitlink" data-place="footer">Страница комплекта</a>
+</div></footer>
+
+<script>
+// Same counter as index.html. Links to the kit page carry the visitor's UTM on (utm_content keeps the post) and mark
+// this page in utm_term; a visitor with no UTM gets utm_source=path.
+var COUNTER=115054752;
+function goal(name,params){try{if(COUNTER&&window.ym)ym(COUNTER,'reachGoal',name,params)}catch(e){}}
+if(COUNTER){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+  ym(COUNTER,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true});}
+var q=new URLSearchParams(location.search),utm=[];
+q.forEach(function(v,k){if(k.indexOf('utm_')===0)utm.push([k,v])});
+document.querySelectorAll('a.kitlink, a.logo').forEach(function(a){
+  try{var u=new URL(a.getAttribute('href'),location.href);
+    utm.forEach(function(p){u.searchParams.set(p[0],p[1])});
+    if(!u.searchParams.has('utm_source'))u.searchParams.set('utm_source','path');
+    u.searchParams.set('utm_term','path-'+(a.dataset.place||'link'));
+    a.href=u.toString()}catch(e){}
+  a.addEventListener('click',function(){goal('path_to_kit',{place:a.dataset.place})});
+});
+document.querySelectorAll('details.more').forEach(function(d){
+  d.addEventListener('toggle',function(){if(d.open)goal('path_step_open',{step:d.closest('.step').id})});
+});
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var text=b.parentNode.querySelector('pre').textContent;
+    function ok(){b.textContent='Скопировано';b.classList.add('ok');setTimeout(function(){b.textContent='Скопировать';b.classList.remove('ok')},1800)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback)}else{fallback()}
+    function fallback(){var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()}
+    goal('path_prompt_copy',{step:b.closest('.step').id});
+  });
+});
+</script>
+</body>
+</html>
