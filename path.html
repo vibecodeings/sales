@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как запустить продукт в Threads: весь путь по шагам</title>
+<meta name="description" content="Бесплатно: 11 шагов от продукта до первой оплаты и недельного разбора цифр. Что сделать на каждом шаге и зачем.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://vibecodeings.github.io/sales/path.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Как запустить продукт в Threads: весь путь по шагам">
+<meta property="og:description" content="Бесплатно: 11 шагов от продукта до первой оплаты и недельного разбора цифр.">
+<meta property="og:url" content="https://vibecodeings.github.io/sales/path.html">
+<meta property="og:image" content="https://vibecodeings.github.io/sales/og.png">
+<meta property="og:site_name" content="Продажи через Threads">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f6f4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* Same ground as index.html: hairlines, spaced capitals, black pill buttons. One column of steps. */
+:root{--bg:#f6f6f4;--card:#fff;--ink:#141414;--mute:#6f6f6b;--line:#e2e2de;--soft:#ececea;--pale:#c9c9c4;--mark:#b8e0b0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,18px)}
+section{padding-block:clamp(48px,6vw,88px)}
+section+section{border-top:1px solid var(--line)}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,52px);font-weight:600;letter-spacing:-.03em;max-width:18ch}
+h2{font-size:clamp(28px,3vw,40px);max-width:18ch}
+h3{font-size:20px;letter-spacing:-.015em;line-height:1.25}
+p{margin:0 0 12px;max-width:62ch}
+.eye{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.lede{font-size:19px;line-height:1.5;color:var(--mute);max-width:56ch;margin:18px 0 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:500 15px "Nunito Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s,box-shadow .2s}
+.btn::after{content:"→";transition:transform .2s}
+.btn:hover{box-shadow:0 10px 24px -12px rgba(0,0,0,.45);transform:translateY(-1px)}
+.btn:hover::after{transform:translateX(3px)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cta{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:30px}
+.link{display:inline-flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.link i{width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-style:normal;transition:transform .2s}
+.link:hover i{transform:translateY(3px)}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
+.logo{font-weight:600;letter-spacing:-.03em;font-size:19px;text-decoration:none;color:var(--ink);margin-right:auto}
+nav .btn{min-height:40px;padding:0 18px;font-size:14px}
+/* the path: a map of groups at the top, then numbered steps in groups */
+.map{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.map a{display:flex;gap:8px;align-items:baseline;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}
+.map a small{color:var(--mute);font-size:12px}
+.map a:hover{border-color:var(--pale)}
+.group{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,6vw,96px);align-items:start}
+.group .head{position:sticky;top:100px}
+.group .head p{color:var(--mute);margin-top:16px;font-size:17px;max-width:36ch}
+.steps{list-style:none;margin:0;padding:0;counter-reset:none}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
+.step:first-child{padding-top:4px}
+.step:last-child{border-bottom:0}
+.num{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:600;font-size:15px}
+.step p{color:var(--mute);font-size:16px;margin:10px 0 0}
+.done{display:flex;gap:10px;align-items:baseline;margin-top:14px;font-size:14px;color:var(--ink)}
+.done::before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;background:var(--mark);display:grid;place-items:center;font-size:11px;font-weight:700}
+.kit{margin-top:8px;font-size:13px;color:var(--mute)}
+.kit b{font-weight:600;color:var(--ink)}
+/* bridge */
+.bridge{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.bridge .eye{color:#a9a9a4}
+.bridge h2{max-width:14ch}
+.bridge h2+p{margin-top:18px}
+.bridge p{color:#cfcfca;font-size:17px}
+.bridge ul{list-style:none;margin:0;padding:0}
+.bridge li{padding:12px 0;border-bottom:1px solid #2e2e2c;color:#cfcfca;font-size:15px}
+.bridge li b{color:#fff;font-weight:500}
+.bridge .btn{background:#fff;color:var(--ink);margin-top:22px}
+.fine{font-size:13px;color:var(--mute)}
+.bridge .fine{color:#8f8f8a;margin-top:14px}
+footer{padding-block:34px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+footer a{color:var(--mute);font-size:14px}
+@media (max-width:860px){
+  .group,.bridge{grid-template-columns:minmax(0,1fr)}
+  .group .head{position:static}
+  nav .btn{display:none}
+}
+@media (max-width:480px){
+  .step{grid-template-columns:34px minmax(0,1fr);gap:14px}
+  .num{width:30px;height:30px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+<a class="logo" href="./" data-place="nav-logo">Продажи через Threads</a>
+<a class="btn kitlink" href="./#price" data-place="nav">Получить комплект</a>
+</div></nav>
+
+<section class="hero">
+<div class="wrap">
+<div class="eye">Бесплатно · весь путь</div>
+<h1>Как запустить продукт в Threads</h1>
+<p class="lede">11 шагов: от продукта до первой оплаты и разбора цифр раз в неделю. На каждом шаге — что сделать, зачем и как понять, что шаг готов.</p>
+<div class="map" role="navigation" aria-label="Этапы">
+<a href="#prepare"><small>1–3</small> Продукт</a>
+<a href="#shop"><small>4–7</small> Профиль, страница, оплата</a>
+<a href="#launch"><small>8–10</small> Запуск</a>
+<a href="#week"><small>11</small> Каждую неделю</a>
+</div>
+</div>
+</section>
+
+<section id="prepare">
+<div class="wrap group">
+<div class="head"><div class="eye">Шаги 1–3</div><h2>Что продаём и кому</h2><p>До профиля и постов. Без этого всё остальное пишется наугад.</p></div>
+<ol class="steps">
+<li class="step"><span class="num">1</span><div>
+<h3>Продукт</h3>
+<p>Начинайте не с идеи, а с того, о чём вас уже спрашивают: заметки, посты, переписки. Один покупатель в одной ситуации, один результат, одна цена.</p>
+<div class="done">Продукт описывается одной фразой: кто, в какой ситуации и что получает.</div>
+</div></li>
+<li class="step"><span class="num">2</span><div>
+<h3>Позиция и слова покупателя</h3>
+<p>Позиция — чем продукт лучше того, что человек делает вместо него сейчас. Слова — точные фразы покупателей: из них потом пишутся профиль, страница и посты.</p>
+<div class="done">Позиция — одна фраза с контрастом, в словаре от 10 цитат.</div>
+</div></li>
+<li class="step"><span class="num">3</span><div>
+<h3>Разбор аккаунта, если он уже есть</h3>
+<p>Медиана просмотров — это ваш «обычный» пост. Всё дальше сравнивается с ней, а не с чужими цифрами. Заодно видно лучшие и худшие посты, дни и часы.</p>
+<div class="done">Медиана известна. Новый аккаунт этот шаг пропускает.</div>
+</div></li>
+</ol>
+</div>
+</section>
+
+<section id="shop">
+<div class="wrap group">
+<div class="head"><div class="eye">Шаги 4–7</div><h2>Куда ведёт пост</h2><p>Профиль, страница и оплата должны работать до первого поста: трафик на сломанную цепочку — потерянная неделя.</p></div>
+<ol class="steps">
+<li class="step"><span class="num">4</span><div>
+<h3>Профиль</h3>
+<p>Имя, био и закреп отвечают на один вопрос: что здесь получит читатель. Ссылка в профиле ведёт на страницу продукта и несёт метку — иначе не видно, откуда пришли люди.</p>
+<div class="done">Незнакомый человек за пять секунд понимает, о чём аккаунт.</div>
+</div></li>
+<li class="step"><span class="num">5</span><div>
+<h3>Страница</h3>
+<p>За пять секунд понятны покупатель, результат и цена. Кнопка одна. Обещание на странице совпадает с тем, что внутри продукта.</p>
+<div class="done">Страница открывается с телефона без входа.</div>
+</div></li>
+<li class="step"><span class="num">6</span><div>
+<h3>Оплата и выдача</h3>
+<p>Человек платит и получает продукт без вашего участия. Название, цена и состав одинаковы на странице, в карточке оплаты и в том, что приходит после.</p>
+<div class="done">Тестовая покупка прошла от кнопки до файла.</div>
+</div></li>
+<li class="step"><span class="num">7</span><div>
+<h3>Аналитика</h3>
+<p>Метки на ссылках, счётчик и цели на странице, таблица воронки: просмотры → страница → цена → «купить» → оплата. Так видно, на каком звене теряются люди.</p>
+<div class="done">Цели срабатывают, первая строка таблицы — нули до запуска.</div>
+</div></li>
+</ol>
+</div>
+</section>
+
+<section id="launch">
+<div class="wrap group">
+<div class="head"><div class="eye">Шаги 8–10</div><h2>Запуск</h2><p>Сначала условия проверки, потом посты.</p></div>
+<ol class="steps">
+<li class="step"><span class="num">8</span><div>
+<h3>Условия проверки</h3>
+<p>До первого поста запишите, что проверяете, срок и что будет провалом. Например: меньше трёх оплат от незнакомых людей за четыре недели. Иначе любой итог легко объяснить задним числом.</p>
+<div class="done">Условия записаны и датированы.</div>
+</div></li>
+<li class="step"><span class="num">9</span><div>
+<h3>Посты</h3>
+<p>Тексты в вашей манере, без шаблонных фраз нейросети. Пять углов: узнаваемая ситуация, ошибочное объяснение, механизм, демонстрация, прямое предложение с ценой. На старте — 3 поста в день, 70–80 % из них по теме продукта.</p>
+<div class="done">Посты на неделю прочитаны и утверждены.</div>
+</div></li>
+<li class="step"><span class="num">10</span><div>
+<h3>Автопостинг</h3>
+<p>Утверждённые посты выходят по расписанию через официальный Threads API, не чаще раза в 30 минут. Можно и без него: ставить отложенные посты в самом Threads.</p>
+<div class="done">Первый утверждённый пост вышел сам.</div>
+</div></li>
+</ol>
+</div>
+</section>
+
+<section id="week">
+<div class="wrap group">
+<div class="head"><div class="eye">Шаг 11</div><h2>Каждую неделю</h2><p>Полчаса в один и тот же день.</p></div>
+<ol class="steps">
+<li class="step"><span class="num">11</span><div>
+<h3>Цифры → одно изменение → проверка</h3>
+<p>Смотрите, на каком звене воронки теряется больше всего людей, и меняете одно: заход постов, био, заголовок страницы или цену. Через неделю сравниваете. Поменяете два звена сразу — не узнаете, что сработало.</p>
+<div class="done">В журнале у каждой недели есть цифры и одно изменение.</div>
+</div></li>
+</ol>
+</div>
+</section>
+
+<section id="kit">
+<div class="wrap">
+<div class="bridge">
+<div>
+<div class="eye">Тот же путь, уже собранный</div>
+<h2>Всё это уже настроено в комплекте</h2>
+<p>Комплект делает эти шаги вместе с вашей нейросетью — Claude Code или Codex. Вы отвечаете на вопросы, утверждаете тексты и вставляете ключи от своих кабинетов.</p>
+<a class="btn kitlink" href="./#price" data-place="bridge">Получить комплект</a>
+<p class="fine">Продаж комплект не обещает: они зависят от продукта. Он показывает, на каком звене рвётся воронка.</p>
+</div>
+<ul>
+<li><b>Шаги 1–3:</b> нейросеть разбирает ваш материал и аккаунт, заполняет паспорт продукта и словарь.</li>
+<li><b>Шаги 4–5:</b> варианты профиля, страница из ваших текстов, бесплатная выкладка на GitHub Pages.</li>
+<li><b>Шаг 6:</b> оплата прямо на странице, продукт выдаётся автоматически.</li>
+<li><b>Шаг 7:</b> счётчик и цели, таблица воронки заполняется сама.</li>
+<li><b>Шаги 8–10:</b> правила текста по вашим постам, автопостер и календарь постов.</li>
+<li><b>Шаг 11:</b> разбор недели по выгрузке статистики и журнал изменений.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer><div class="wrap">
+<span class="logo">Продажи через Threads</span>
+<a href="./" class="kitlink" data-place="footer">Страница комплекта</a>
+</div></footer>
+
+<script>
+// Same counter as index.html. Links to the kit page carry the visitor's UTM on and mark this page as the source.
+var COUNTER=115054752;
+function goal(name,params){try{if(COUNTER&&window.ym)ym(COUNTER,'reachGoal',name,params)}catch(e){}}
+if(COUNTER){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+  ym(COUNTER,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true});}
+var q=new URLSearchParams(location.search),utm=[];
+q.forEach(function(v,k){if(k.indexOf('utm_')===0)utm.push([k,v])});
+document.querySelectorAll('a.kitlink, a.logo').forEach(function(a){
+  try{var u=new URL(a.getAttribute('href'),location.href);
+    utm.forEach(function(p){u.searchParams.set(p[0],p[1])});
+    if(!u.searchParams.has('utm_source'))u.searchParams.set('utm_source','path');
+    u.searchParams.set('utm_content','path-'+(a.dataset.place||'link'));
+    a.href=u.toString()}catch(e){}
+  a.addEventListener('click',function(){goal('path_to_kit',{place:a.dataset.place})});
+});
+</script>
+</body>
+</html>
